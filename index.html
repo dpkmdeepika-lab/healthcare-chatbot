@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Educational Chatbot</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#eef6ff;
+}
+
+/* CHAT BUTTON */
+#chat-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#2563eb;
+    color:white;
+    font-size:24px;
+    border:none;
+    cursor:pointer;
+}
+
+/* CHAT BOX */
+#chatbox{
+    display:none;
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    width:320px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+#chat-header{
+    background:#2563eb;
+    color:white;
+    padding:10px;
+    text-align:center;
+    border-radius:10px 10px 0 0;
+}
+
+#chat-body{
+    height:200px;
+    padding:10px;
+    overflow-y:auto;
+    font-size:14px;
+}
+
+#chat-input{
+    display:flex;
+    border-top:1px solid #ccc;
+}
+
+#chat-input input{
+    flex:1;
+    padding:8px;
+    border:none;
+    outline:none;
+}
+
+#chat-input button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:8px 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHAT BUTTON -->
+<button id="chat-btn" onclick="toggleChat()">💬</button>
+
+<!-- CHAT BOX -->
+<div id="chatbox">
+    <div id="chat-header">Educational Chatbot</div>
+    <div id="chat-body">
+        <div style="text-align:left;">
+            <span style="background:#f1f0f0;padding:6px;border-radius:8px;">
+                Hi! Ask me about education 😊
+            </span>
+        </div>
+    </div>
+    <div id="chat-input">
+        <input id="userText" placeholder="Type message..." onkeydown="handleEnter(event)">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+function toggleChat(){
+    let box = document.getElementById("chatbox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function handleEnter(event){
+    if(event.key === "Enter"){
+        event.preventDefault();
+        sendMsg();
+    }
+}
+
+function sendMsg(){
+    let input = document.getElementById("userText");
+    let msg = input.value.trim().toLowerCase();
+    if(msg === "") return;
+
+    let body = document.getElementById("chat-body");
+
+    /* USER MESSAGE – RIGHT */
+    body.innerHTML += `
+        <div style="text-align:right;margin:5px 0;">
+            <span style="background:#dcf8c6;padding:6px;border-radius:8px;">
+                ${msg}
+            </span>
+        </div>
+    `;
+
+    input.value = "";
+    body.scrollTop = body.scrollHeight;
+
+    /* BOT TYPING */
+    let typing = document.createElement("div");
+    typing.id = "typing";
+    typing.innerHTML = `<i>Bot is typing...</i>`;
+    body.appendChild(typing);
+    body.scrollTop = body.scrollHeight;
+
+    setTimeout(()=>{
+        typing.remove();
+
+        let reply = "Sorry, I don't understand.";
+
+        if(msg.includes("python"))
+            reply = "Python is a programming language.";
+        else if(msg.includes("html"))
+            reply = "HTML is used to create web pages.";
+        else if(msg.includes("css"))
+            reply = "CSS styles web pages.";
+        else if(msg.includes("javascript"))
+            reply = "JavaScript makes pages interactive.";
+        else if(msg.includes("sql"))
+            reply = "SQL is used for databases.";
+
+        /* BOT MESSAGE – LEFT */
+        body.innerHTML += `
+            <div style="text-align:left;margin:5px 0;">
+                <span style="background:#f1f0f0;padding:6px;border-radius:8px;">
+                    ${reply}
+                </span>
+            </div>
+        `;
+
+        body.scrollTop = body.scrollHeight;
+    },1000);
+}
+</script>
+<div style="padding:40px;text-align:center;background:#2563eb;color:white;">
+  <h1>Educational Learning Portal</h1>
+  <p>Learn Programming, Databases & Computer Science</p>
+</div>
+<div style="display:flex;justify-content:center;gap:20px;padding:30px;flex-wrap:wrap;">
+
+  <div style="width:220px;background:white;padding:20px;border-radius:10px;
+              box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3>Programming</h3>
+    <p>Python, Java, C, JavaScript basics explained clearly.</p>
+  </div>
+
+  <div style="width:220px;background:white;padding:20px;border-radius:10px;
+              box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3>Web Development</h3>
+    <p>HTML, CSS, Responsive Design & UI basics.</p>
+  </div>
+
+  <div style="width:220px;background:white;padding:20px;border-radius:10px;
+              box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3>Databases</h3>
+    <p>SQL, DBMS, tables, keys and queries.</p>
+  </div>
+
+</div>
+<div style="width:80%;margin:auto;border-radius:12px;overflow:hidden;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+  <img src="https://picsum.photos/900/300?1" width="100%">
+</div>
+<div style="padding:30px;text-align:center;">
+  <h2>💡 Quote of the Day</h2>
+  <p style="font-size:18px;color:#444;">
+    "Education is the most powerful weapon which you can use to change the world."
+  </p>
+</div>
+<div style="background:#111;color:white;text-align:center;padding:15px;">
+  © 2025 Educational Chatbot Project
+</div>
+
+</body>
+</html>
